@@ -207,3 +207,79 @@
 | 45 | fibrinogen_14 <= 2.5 & gcs_verbal_response_23 <= 3.5 & gcs_verbal_response_max > 3.5 & heart_rate_diff_0 <= -3.25 & ldh_min <= 2.5 & sodium_serum_mean <= 1.5 | 0.00 | 0.50 |
 | 46 | arterial_blood_pressure_mean_diff_10 <= 0.09674116969108582 & arterial_blood_pressure_mean_diff_10 > -0.7506462037563324 & arterial_blood_pressure_systolic_range > 0.6965968608856201 & c_reactive_protein_crp_diff_12 > -0.13433531671762466 & creatinine_serum_mean <= 1.5 & fibrinogen_14 <= 2.5 & gcs_verbal_response_23 > 3.5 & gcs_verbal_response_max > 3.5 & glucose_serum_range <= 64.5 & hosp_to_icu <= 5.8044445514678955 & hosp_to_icu > 0.7330555617809296 & ldh_min <= 3.5 & phosphorous_range > 0.29550568759441376 & respiratory_rate_range <= 13.25 | 0.00 | 0.50 |
 
+
+### TABLE G: FINAL MODELS FEATURES (NO TIMEPOINTS/ENGINEERING)
+| Feature | Category       |
+|----------------------------------------------------------|----------------|
+| Arterial Blood Pressure diastolic                        | vital sign     |
+| Arterial Blood Pressure systolic                         | vital sign     |
+| Arterial Blood Pressure mean                             | vital sign     |
+| Respiratory Rate                                         | vital sign     |
+| Heart Rate                                               | vital sign     |
+| Glucose (serum)                                          | lab value      |
+| WBC                                                      | lab value      |
+| BUN                                                      | lab value      |
+| Hematocrit (serum)                                       | lab value      |
+| LDH                                                      | lab value      |
+| Sodium (serum)                                           | lab value      |
+| Fibrinogen                                               | lab value      |
+| Magnesium                                                | lab value      |
+| Differential-Lymphs                                      | lab value      |
+| Creatinine (serum)                                       | lab value      |
+| Alkaline Phosphate                                       | lab value      |
+| C Reactive Protein (CRP)                                 | lab value      |
+| Phosphorous                                              | lab value      |
+| GCS - Verbal Response                                    | clinical score |
+| GCS - Motor Response                                     | clinical score |
+| hosp_to_icu                                              | demographic    |
+
+### TABLE H: FINAL GBM MODEL FEATURES (INCLUDING TIMEPOINTS AND ENGINEERING) IN ORDER OF USE IN THE SMOTE-VERSION MODEL
+| Features (GBM model) | Category | Details | Type | Example Value | Unit |
+|---|---|---|---|---|---|
+| Fibrinogen_14 | Lab | fibrinogen on the 15th hour of the observation window | Float | 349 | mg/dL |
+| LDH_min | Lab | min LDH during the observation window | Float | 266.5 | IU/L |
+| Differential-Lymphs_diff_1 | Lab | difference in lymphs between the 2nd and 3rd hour of the observation window | Float | 0 | % |
+| LDH_diff_0 | Lab | difference in LDH between the 1st and 2nd hour of the observation window | Float | 0.73 | IU/L |
+| Differential-Lymphs_diff_22 | Lab | difference in lymphs between the 23rd and 24th hour of the observation window | Float | 0 | % |
+| Hematocrit (serum)\_4 | Lab | hematocrit on the 5th hour of the observation window | Float | 38 | % |
+| Creatinine (serum)\_mean | Lab | mean creatinine during the observation window | Float | 0.7 | mg/dL |
+| BUN_diff_2 | Lab | difference in BUN between the 3rd and 4th hour of the observation window | Float | 0 | mg/dL |
+| Hematocrit (serum)\_diff_2 | Lab | difference in hematocrit between the 2nd and 3rd hour of the observation window | Float | 0 | % |
+| LDH_diff_5 | Lab | difference in LDH between the 6th and 7th hour of the observation window | Float | 59.6 | IU/L |
+| Magnesium_3 | Lab | magnesium on the 4th hour of the observation window | Float | 1.7 | mg/dL |
+| Differential-Lymphs_diff_0 | Lab | difference in lymphs between the 1st and 2nd hour of the observation window | Float | 0.2 | % |
+| BUN_diff_0 | Lab | difference in BUN between the 1st and 2nd hour of the observation window | Float | 0 | mg/dL |
+| Respiratory Rate_range | Vital sign | range in Respiratory Rate (max - min) during the observation window | Float | 11.5 | insp/min |
+| Arterial Blood Pressure mean_diff_10 | Vital sign | difference in mean arterial blood pressure between the 11th and 12th hour of the observation window | Float | 2 | mmHg |
+| Glucose (serum)\_diff_0 | Lab | difference in glucose between the 1st and 2nd hour of the observation window | Float | 0 | mg/dL |
+| Sodium (serum)\_diff_1 | Lab | difference in sodium between the 2nd and 3rd hour of the observation window | Float | 0 | mEq/L |
+| Arterial Blood Pressure mean_14 | Vital sign | mean arterial blood pressure on the 15th hour of the observation window | Float | 81 | mmHg |
+| BUN_diff_1 | Lab | difference in BUN between the 2nd and 3rd hour of the observation window | Float | 0 | mg/dL |
+| hosp_to_icu | Demographic | time from hospitalization to ICU admission | Float | 1.93 | hours |
+| C Reactive Protein (CRP)\_diff_12 | Lab | difference in CRP between the 13th and 14th hour of the observation window | Float | -1 | mg/L |
+| Alkaline Phosphate_diff_18 | Lab | difference in alkaline phosphate between the 19th and 20th hour of the observation window | Float | 0 | IU/L |
+| Glucose (serum)\_diff_2 | Lab | difference in glucose between the 3rd and 4th hour of the observation window | Float | 0 | mg/dL |
+| Arterial Blood Pressure systolic_diff_20 | Vital sign | difference in systolic arterial blood pressure between the 21st and 22nd hour of the observation window | Float | 3.5 | mmHg |
+| Arterial Blood Pressure systolic_range | Vital sign | range of systolic blood pressure (max - min) during the observation window | Float | 49.0 | mmHg |
+| Glucose (serum)\_diff_1 | Lab | difference in glucose between the 2nd and 3rd hour of the observation window | Float | 0 | mg/dL |
+| Arterial Blood Pressure mean_diff_19 | Vital sign | difference in mean arterial blood pressure between the 20th and 21st hour of the observation window | Float | 0 | mmHg |
+| WBC_range | Lab | range of white blood cell count (max - min) during the observation window | Float | 0 | k/uL |
+| Arterial Blood Pressure systolic_21 | Vital sign | systolic blood pressure on the 22nd hour of the observation window | Float | 131.5 | mmHg |
+| Sodium (serum)\_mean | Lab | mean of sodium during the observation window | Float | 139 | mEq/L |
+| Arterial Blood Pressure diastolic_diff_2 | Vital sign | difference in diastolic arterial blood pressure between the 3rd and 4th hour of the observation window | Float | 7 | mmHg |
+| GCS - Motor Response_0 | Clinical score | motor response score on the 1st hour of the observation window | Float | 6 | |
+| Phosphorous_range | Lab | range in phosphorous (max - min) during the observation window | Float | 0 | mg/dL |
+| Glucose (serum)\_range | Lab | range of glucose (max - min) during the observation window | Float | 0.0 | mg/dL |
+| Heart Rate_diff_0 | Vital sign | difference in heart rate between the 1st and 2nd hour of the observation window | Float | -9 | beats/min |
+| Arterial Blood Pressure mean_diff_0 | Vital sign | difference in mean blood pressure between the 1st and 2nd hour of the observation window | Float | -2 | mmHg |
+| GCS - Verbal Response_23 | Clinical score | verbal response score on the 24th hour of the observation window | Float | 5 | |
+| Arterial Blood Pressure diastolic_diff_0 | Vital sign | difference in diastolic blood pressure between the 1st and 2nd hour of the observation window | Float | 2.0 | mmHg |
+| GCS - Verbal Response_max | Clinical score | max verbal response score during the observation window | Float | 5.0 | |
+| Arterial Blood Pressure systolic_diff_0 | Vital sign | difference in systolic blood pressure between the 1st and 2nd hour of the observation window | Float | -21 | mmHg |
+
+Observation window: 24 hours (before prediction time) (hour range: 0-23 corresponding to 1st to 24th hour, resp.)
+Prediction Window: 12 hours
+
+Feature names ending in a number refer to the median value in the indicated hour if more than 1 value is measured during the hour. Features ending in min/max/mean/range refer to the summary statistic of the feature across the last 24hrs. Features ending in diff refer to the difference between the indicated hour and the next. 
+
+In addition to the above, all timesteps of features (1st to 24th hour before prediction) are required for the ensemble model (as it uses temporal LSTM in addition to the GBM model)
