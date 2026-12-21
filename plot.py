@@ -72,8 +72,8 @@ def plot_feat_importances(model_name, n_feat, model):
     model_feats = model.feature_names_in_.tolist()
     X_cols = model_feats
 
-    itemids = pd.read_csv('/data_raw/d_items.csv')[['itemid', 'label']]
-    icd10_codes = pd.read_csv('/data_raw/icd10cm_codes_2024.csv')
+    itemids = pd.read_csv('data_raw/d_items.csv')[['itemid', 'label']]
+    icd10_codes = pd.read_csv('data_raw/icd10cm_codes_2024.csv')
 
     importances = model.feature_importances_
     indices = np.argsort(importances)
@@ -120,7 +120,7 @@ def plot_feat_importances(model_name, n_feat, model):
     plt.xlabel('Relative Importance', fontsize=10)
     plt.title('Feature Importances', fontsize=10)
     plt.tight_layout()
-    plt.savefig('/plots/' + model_name + '_feat' + str(n_feat) + '_importances.png')
+    plt.savefig('plots/' + model_name + '_feat' + str(n_feat) + '_importances.png')
     plt.show()
 
 
@@ -149,7 +149,7 @@ def histogram_plots():
 
 
 def box_plots():
-    ensemble_metrics = pd.read_csv('/results/ENSEMBLE_results_balanced.csv')
+    ensemble_metrics = pd.read_csv('results/ENSEMBLE_results_balanced.csv')
     ensemble_metrics = ensemble_metrics[['test_auc','test_sen_90','test_spec_90','test_precision_90','test_npv_90','test_sen_yuden','test_spec_yuden','test_precision_yuden','test_npv_yuden']]
     metrics = ensemble_metrics.columns.tolist()
     n = len(metrics)
@@ -211,5 +211,5 @@ def box_plots():
         axes[j].axis('off')
 
     plt.tight_layout()
-    plt.savefig('/plots/ensemble_metrics_boxplots.png', dpi=200)
+    plt.savefig('plots/ensemble_metrics_boxplots.png', dpi=200)
     plt.show()

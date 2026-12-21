@@ -45,7 +45,7 @@ def run_pipeline():
     probs_to_pred('GBM') 
 
     # Class balancing, normalization and DL
-    run_dl(model_name='LSTM', obs_win=24, pred_win=12, lr=0.001, epochs=60, batch_size=32, model_try='15') 
+    run_dl(model_name='LSTM', obs_win=24, lr=0.001, epochs=60, batch_size=32, model_try='15') 
     overall_results_DL()
     overall_results_DL_updated(['LSTM'], [15])
     probs_to_pred('LSTM') 

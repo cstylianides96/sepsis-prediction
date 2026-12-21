@@ -47,9 +47,9 @@ def ml_eICU():
     thres_90_list = []
     thres_yuden_list = []
     for idx in range(0, 338): 
-        print(idx+1, '/', 338)
-        df_train_ml = pd.read_csv('/data_processed_eicu/train_' + str(idx+1) + '.csv')
-        feats_ml = joblib.load('/models/GBM_feat_selection_feat50(40).pkl').feature_names_in_.tolist() + ['label']
+        print(idx+1, '', 338)
+        df_train_ml = pd.read_csv('data_processed_eicu/train_' + str(idx+1) + '.csv')
+        feats_ml = joblib.load('models/GBM_feat_selection_feat50(40).pkl').feature_names_in_.tolist() + ['label']
         df_train_ml = df_train_ml[feats_ml]
         param_grid = {'learning_rate': 0.1, # median
                 'n_estimators': 250, # mode
@@ -58,7 +58,7 @@ def ml_eICU():
                 'max_features': 1} # same for all
         model_ml = GradientBoostingClassifier(**param_grid, random_state=123)
         model_ml.fit(df_train_ml.iloc[:, :-1], df_train_ml.iloc[:, -1])
-        df_test_ml = pd.read_csv('/data_processed_eicu/test_' + str(idx+1) + '.csv')
+        df_test_ml = pd.read_csv('data_processed_eicu/test_' + str(idx+1) + '.csv')
         df_test_ml = df_test_ml[feats_ml]
 
         prob_ml = model_ml.predict_proba(df_test_ml.iloc[:, :-1])[:, 1]
@@ -101,9 +101,9 @@ def dl_eICU():
     thres_90_list = []
     thres_yuden_list = []
 
-    print(1, '/', 338)
-    df_train_dl = pd.read_csv('/data_processed_eicu/train_' + str(1) + '_norm.csv') 
-    feats_df = pd.read_csv('/data_processed/train_X_1_norm.csv').iloc[:, :-1].columns.tolist()
+    print(1, '', 338)
+    df_train_dl = pd.read_csv('data_processed_eicu/train_' + str(1) + '_norm.csv') 
+    feats_df = pd.read_csv('data_processed/train_X_1_norm.csv').iloc[:, :-1].columns.tolist()
     df_train_dl = df_train_dl[feats_df]
     X_df_train_dl = df_train_dl.iloc[:, :-1]
     y = df_train_dl.iloc[:, -1]
@@ -113,7 +113,7 @@ def dl_eICU():
     print(X_s.columns)
     y_np = y.to_numpy()
 
-    df_val_dl = pd.read_csv('/data_processed_eicu/val_' + str(1) + '_norm.csv')
+    df_val_dl = pd.read_csv('data_processed_eicu/val_' + str(1) + '_norm.csv')
     df_val_dl = df_val_dl[feats_df]
     X_df_val_dl = df_val_dl.iloc[:, :-1]
     y = df_val_dl.iloc[:, -1]
@@ -157,7 +157,7 @@ def dl_eICU():
     model.compile(optimizer=Adam(learning_rate=0.001), loss='binary_crossentropy', metrics=[AUC()])
 
     early_stop = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
-    checkpoint = ModelCheckpoint('/models/LSTM_eICU_' + str(2) + '.keras', monitor='val_loss', save_best_only=True, mode='min') 
+    checkpoint = ModelCheckpoint('models/LSTM_eICU_' + str(2) + '.keras', monitor='val_loss', save_best_only=True, mode='min') 
     model.fit([X_t_np, X_s_np],
             y_np,
             validation_data=([X_t_val_np, X_s_val_np], y_np_val),
@@ -166,10 +166,10 @@ def dl_eICU():
             callbacks=[checkpoint, early_stop],verbose=1)
 
     for idx in range(1, 338):
-        print(idx+1, '/', 338)
+        print(idx+1, '', 338)
 
-        df_train_dl = pd.read_csv('/data_processed_eicu/train_' + str(idx+1) + '_norm.csv') 
-        feats_df = pd.read_csv('/data_processed/train_X_1_norm.csv').iloc[:, :-1].columns.tolist()
+        df_train_dl = pd.read_csv('data_processed_eicu/train_' + str(idx+1) + '_norm.csv') 
+        feats_df = pd.read_csv('data_processed/train_X_1_norm.csv').iloc[:, :-1].columns.tolist()
         df_train_dl = df_train_dl[feats_df]
         X_df_train_dl = df_train_dl.iloc[:, :-1]
         y = df_train_dl.iloc[:, -1]
@@ -179,7 +179,7 @@ def dl_eICU():
         print(X_s.columns)
         y_np = y.to_numpy()
         
-        df_val_dl = pd.read_csv('/data_processed_eicu/val_' + str(idx+1) + '_norm.csv') 
+        df_val_dl = pd.read_csv('data_processed_eicu/val_' + str(idx+1) + '_norm.csv') 
         df_val_dl = df_val_dl[feats_df]
         X_df_val_dl = df_val_dl.iloc[:, :-1]
         y = df_val_dl.iloc[:, -1]
@@ -195,7 +195,7 @@ def dl_eICU():
         X_s_val_np = X_s_val.to_numpy()
 
         early_stop = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
-        checkpoint = ModelCheckpoint('/models/LSTM_eICU_' + str(2) + '.keras', monitor='val_loss', save_best_only=True, mode='min') 
+        checkpoint = ModelCheckpoint('models/LSTM_eICU_' + str(2) + '.keras', monitor='val_loss', save_best_only=True, mode='min') 
         model.fit([X_t_np, X_s_np],
                 y_np,
                 validation_data=([X_t_val_np, X_s_val_np], y_np_val),
@@ -205,7 +205,7 @@ def dl_eICU():
 
     for idx in range(338): 
         print(f'\n>>> Dataset chunk {idx + 1} / {338}')
-        df_test_dl = pd.read_csv('/data_processed_eicu/test_' +str(idx+1)+ '_norm.csv')
+        df_test_dl = pd.read_csv('data_processed_eicu/test_' +str(idx+1)+ '_norm.csv')
         df_test_dl = df_test_dl[feats_df]
         X_df_test_dl = df_test_dl.iloc[:, :-1]
         y = df_test_dl.iloc[:, -1]
@@ -287,8 +287,8 @@ def ensemble_eICU():
     thres_yuden_list = []
 
     for idx in range(0, 338): 
-        print(idx+1, '/', 338)
-        y = pd.read_csv('/data_processed_eicu/test_' +str(idx+1)+'.csv')['label']
+        print(idx+1, '', 338)
+        y = pd.read_csv('data_processed_eicu/test_' +str(idx+1)+'.csv')['label']
         prob = prob_avg.iloc[:, idx]
 
         auc, sen_90, spec_90, precision_90, npv_90, sen_yuden, spec_yuden, precision_yuden, npv_yuden, thres_90, thres_yuden = evaluate(prob, y, acc=False)
@@ -308,4 +308,4 @@ def ensemble_eICU():
     results = pd.concat([results, pd.DataFrame({'model': 'ENSEMBLE_eICU_balanced_test', 
                             'test_auc': sum(auc_list)/len(auc_list), 'test_sen_90': sum(sen_90_list)/len(sen_90_list), 'test_spec_90': sum(spec_90_list)/len(spec_90_list), 'test_precision_90': sum(precision_90_list)/len(precision_90_list), 'test_npv_90': sum(npv_90_list)/len(npv_90_list),
                             'test_sen_yuden': sum(sen_yuden_list)/len(sen_yuden_list), 'test_spec_yuden': sum(spec_yuden_list)/len(spec_yuden_list), 'test_precision_yuden': sum(precision_yuden_list)/len(precision_yuden_list), 'test_npv_yuden': sum(npv_yuden_list)/len(npv_yuden_list)}, index=[0])], ignore_index=True)
-    results.to_csv('/results/ENSEMBLE_results_eICU_balanced_test.csv', index=False)
+    results.to_csv('results/ENSEMBLE_results_eICU_balanced_test.csv', index=False)

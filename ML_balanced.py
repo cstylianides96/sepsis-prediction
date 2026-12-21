@@ -18,11 +18,11 @@ def run_ml_balanced(encoded=False):
                                     'thres_90', 'thres_yuden', 'acc_90', 'acc_yuden'])
 
     for idx in range(0, 40):
-        print(idx+1, '/', 40)
+        print(idx+1, '', 40)
         if encoded:
-            df_train = pd.read_csv('/data_processed/train_' + str(idx+1) + '_encoded.csv').iloc[:, :-1] #remove index
+            df_train = pd.read_csv('data_processed/train_' + str(idx+1) + '_encoded.csv').iloc[:, :-1] #remove index
         else:
-            df_train = pd.read_csv('/data_processed/train_' + str(idx+1) + '.csv').iloc[:, :-1] #remove index
+            df_train = pd.read_csv('data_processed/train_' + str(idx+1) + '.csv').iloc[:, :-1] #remove index
         X_df_train = df_train.iloc[:, :-1]
         y_df_train = df_train.iloc[:, -1]
         print(y_df_train.value_counts())
@@ -50,9 +50,9 @@ def run_ml_balanced(encoded=False):
 
         # test set
         if encoded:
-            df_test = pd.read_csv('/data_processed/test_' + str(idx+1) + '_encoded.csv').iloc[:, :-1] #remove index
+            df_test = pd.read_csv('data_processed/test_' + str(idx+1) + '_encoded.csv').iloc[:, :-1] #remove index
         else:
-            df_test = pd.read_csv('/data_processed/test_' + str(idx+1) + '.csv').iloc[:, :-1] #remove index
+            df_test = pd.read_csv('data_processed/test_' + str(idx+1) + '.csv').iloc[:, :-1] #remove index
         X_df_test = df_test.iloc[:, :-1]
         y_df_test = df_test.iloc[:, -1]
         print(y_df_test.value_counts())
@@ -69,25 +69,25 @@ def run_ml_balanced(encoded=False):
                                  thres_90, thres_yuden, acc_90, acc_yuden]
 
         if encoded:
-            results.to_csv('/results/ML_results_balanced_encoded.csv', index=False)
+            results.to_csv('results/ML_results_balanced_encoded.csv', index=False)
         else:
-            results.to_csv('/results/ML_results_balanced.csv', index=False)
+            results.to_csv('results/ML_results_balanced.csv', index=False)
 
         # save probs for each model
         prob = pd.DataFrame(prob)
 
         if encoded:
-            prob.to_csv('/predictions/ML_prob_balanced_' + str(idx + 1) + '_encoded.csv', index=False)
+            prob.to_csv('predictions/ML_prob_balanced_' + str(idx + 1) + '_encoded.csv', index=False)
         else:
-            prob.to_csv('/predictions/ML_prob_balanced_' + str(idx + 1) + '.csv', index=False)
+            prob.to_csv('predictions/ML_prob_balanced_' + str(idx + 1) + '.csv', index=False)
 
 
 def run_ml_average(encoded=False):
 
     if encoded:
-        results = pd.read_csv('/results/ML_results_balanced_encoded.csv')
+        results = pd.read_csv('results/ML_results_balanced_encoded.csv')
     else:
-        results = pd.read_csv('/results/ML_results_balanced.csv')
+        results = pd.read_csv('results/ML_results_balanced.csv')
 
     results_mean = results[['train_auc_mean', 'test_auc', 
                                     'test_sen_90', 'test_spec_90', 'test_precision_90','test_npv_90', 
@@ -109,7 +109,7 @@ def run_ml_balanced_smote():
                                         'thres_90', 'thres_yuden', 'acc_90', 'acc_yuden'])
 
     # load training data (unbalanced)
-    df_train = pd.read_csv('/data_processed/train_selected_feat40.csv')
+    df_train = pd.read_csv('data_processed/train_selected_feat40.csv')
     X_df_train = df_train.iloc[:, :-1]
     y_df_train = df_train.iloc[:, -1]
     print(y_df_train.value_counts())
@@ -141,7 +141,7 @@ def run_ml_balanced_smote():
     train_auc_sd = cvres['std_test_score'][grid_search.best_index_]
 
     # test set
-    df_test = pd.read_csv('/data_processed/test_selected_feat40.csv')
+    df_test = pd.read_csv('data_processed/test_selected_feat40.csv')
     X_df_test = df_test.iloc[:, :-1]
     y_df_test = df_test.iloc[:, -1]
     print(y_df_test.value_counts())
@@ -157,11 +157,11 @@ def run_ml_balanced_smote():
                                 sen_yuden, spec_yuden, precision_yuden, npv_yuden, 
                                 thres_90, thres_yuden, acc_90, acc_yuden]
 
-    results.to_csv('/results/ML_results_balanced_smote.csv', index=False, mode='a', header=False)
+    results.to_csv('results/ML_results_balanced_smote.csv', index=False, mode='a', header=False)
 
     # save probs for each model
     prob = pd.DataFrame(prob)
-    prob.to_csv('/predictions/ML_prob_balanced_smote.csv', index=False)
+    prob.to_csv('predictions/ML_prob_balanced_smote.csv', index=False)
 
 
 def features_list():
